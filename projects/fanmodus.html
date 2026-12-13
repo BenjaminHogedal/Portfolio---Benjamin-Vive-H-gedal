@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FanModus — Benjamin Vive Høgedal</title>
+    <meta name="description" content="Redesign af BVB's FanModus, så 90 telefonfri minutter ender i en fejring, fans husker." />
+    <link rel="icon" type="image/png" href="../Images/bvh.png" />
+    <link rel="stylesheet" href="../css/styles.css?v=20260813" />
+    <link rel="stylesheet" href="../css/vuuh.css" />
+    <link rel="stylesheet" href="../css/fanmodus.css" />
+  </head>
+  <body class="case-vuuh case-fanmodus">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="brand-link" aria-label="Gå til forsiden">
+          <img src="../Images/bvh.png" alt="BVH logo" class="brand-logo" />
+          <span class="brand">Benjamin Vive Høgedal</span>
+        </a>
+        <nav class="site-nav" aria-label="Hovednavigation">
+          <a href="../index.html">Forside</a>
+          <a href="../projects.html">Projekter</a>
+          <a href="../about.html">Om mig</a>
+          <a href="../index.html#contact" class="btn">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="case-vuuh-main">
+      <div class="case-vuuh-container">
+        <section class="vv-hero reveal" aria-labelledby="vv-title">
+          <div class="vv-hero-copy">
+            <p class="vv-eyebrow">EKSAMEN · DYNAMIC USER INTERFACE</p>
+            <h1 id="vv-title">90 minutter uden telefon – og en slutning, man husker</h1>
+            <p class="vv-lead">Vi redesignede BVB's FanModus: fans låser telefonen under hjemmekampen og samler lodder til en præmielodtrækning. Funktionen virkede, men oplevelsen var glemt i samme øjeblik, kampen sluttede.</p>
+            <ul class="vv-tags" aria-label="Projektområder">
+              <li>UX-test</li><li>A/B/C-test</li><li>Figma</li><li>Next.js</li><li>Supabase</li>
+            </ul>
+            <div class="vv-actions">
+              <a class="vv-button vv-button-primary" href="https://fan-mode-eight.vercel.app/" target="_blank" rel="noopener">Prøv prototypen <span aria-hidden="true">↗</span></a>
+              <a class="vv-button vv-button-secondary" href="https://github.com/BenjaminHogedal/Fan-mode" target="_blank" rel="noopener">GitHub-repo <span aria-hidden="true">↗</span></a>
+              <a class="vv-button vv-button-secondary" href="https://www.figma.com/design/OhrxqSyK9D1DtvUuulESvV/Dortmund-fanmodus---Eksamen-3.-Sem?node-id=11-11&amp;t=QosA6qUi0ORhp7Wr-1" target="_blank" rel="noopener">Figma <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="fm-hero-note">Uofficielt studieprojekt – ikke tilknyttet Borussia Dortmund.</p>
+          </div>
+          <figure class="vv-hero-visual fm-hero-visual">
+            <img class="fm-hero-main" src="../Images/fanmodus/fm-resultat-c.webp" alt="FanModus-resultatskærm med fejring efter kampen" />
+            <img class="vv-float" src="../Images/fanmodus/fm-timer-sort-top.webp" alt="FanModus-timer med sort top og gult ur" />
+          </figure>
+        </section>
+
+        <div class="vv-facts reveal" role="group" aria-label="Faktabjælke">
+          <div><small>Projekt</small><p>Redesign af BVB's FanModus</p></div>
+          <div><small>Min rolle</small><p>[ROLLE]</p></div>
+          <div><small>Team</small><p>Benjamin Høgedal og Benjamin Knudsen</p></div>
+          <div><small>Periode</small><p>5 uger · nov.–dec. 2026</p></div>
+        </div>
+      </div>
+
+      <section class="vv-section reveal" aria-labelledby="fm-how-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">00 · SÅDAN VIRKER FANMODUS</p>
+            <div class="vv-copy">
+              <h2 id="fm-how-title">Lås telefonen. Saml lodder. Vind.</h2>
+              <p>FanModus er en funktion i BVB's app, der skal få fans til at være mere til stede på tribunen. Fanen slår den til ved kampstart, lægger telefonen væk og får ét lod for hvert telefonfrit minut – højst 90. Efter kampen trækkes der lod om præmier som en signeret trøje. Jo længere man holder telefonen væk, jo større chance.</p>
+            </div>
+          </div>
+          <div class="fm-steps" aria-label="Sådan fungerer FanModus">
+            <article class="vv-card fm-step"><span>1</span><h3>Aktivér</h3><p>Fanen slår FanModus til før kickoff.</p></article>
+            <article class="vv-card fm-step"><span>2</span><h3>Lås telefonen</h3><p>Timeren tæller roligt. Ét minut = ét lod.</p></article>
+            <article class="vv-card fm-step"><span>3</span><h3>Fejring</h3><p>Efter slutfløjt får fanen sine lodder og en matchbillet.</p></article>
+            <article class="vv-card fm-step"><span>4</span><h3>Lodtrækning</h3><p>Lodderne er med i trækningen om kampens præmie.</p></article>
+          </div>
+          <figure class="vv-wide fm-wide">
+            <img src="../Images/fanmodus/fm-flow.webp" alt="FanModus-flow fra aktivering via timer og pause til fejring og matchbillet" loading="lazy" />
+            <figcaption>Det endelige flow: aktivering, rolig timer, pause, fejring og matchbillet.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="vv-section vv-tint reveal" aria-labelledby="fm-start-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">01 · UDGANGSPUNKTET</p>
+            <div class="vv-copy">
+              <h2 id="fm-start-title">Godt formål – glemt oplevelse</h2>
+              <p>Vi startede med en heuristisk evaluering af BVB's eget flow og fandt problemer i alle tre faser. Før kampen stod den vigtigste regel med lille tekst. Under kampen var uret rødt og signalerede alarm – det modsatte af ro. Og efter 90 minutter fik fanen to tal og en knap videre. Det føltes som en kvittering, ikke en belønning.</p>
+            </div>
+          </div>
+          <figure class="vv-wide fm-wide fm-original">
+            <img src="../Images/fanmodus/fm-bvb-original.webp" alt="BVB's oprindelige FanModus-skærme" loading="lazy" />
+            <figcaption>BVB's oprindelige FanModus (kilde: BVB).</figcaption>
+          </figure>
+          <div class="fm-findings">
+            <article class="vv-card"><p>Før kampen</p><h3>Vigtigste regel med lille tekst</h3></article>
+            <article class="vv-card"><p>Under kampen</p><h3>Rødt ur signalerer alarm</h3></article>
+            <article class="vv-card"><p>Efter kampen</p><h3>To tal og en knap</h3></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="vv-section vv-tint reveal" aria-labelledby="fm-test-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">02 · HYPOTESER OG TEST</p>
+            <div class="vv-copy">
+              <h2 id="fm-test-title">Op. Ned. Peak.</h2>
+              <p>Vores idé var, at oplevelsen skal følge kampen: aktivering før, ro under og en fejring til sidst – fordi man husker en oplevelse ud fra højdepunktet og slutningen. For at finde ud af, hvor meget fejring der skal til, testede vi tre resultatskærme på fem testpersoner: A (minimal), B (moderat) og C (ekstrem).</p>
+            </div>
+          </div>
+          <figure class="vv-wide fm-wide">
+            <img src="../Images/fanmodus/fm-kurve.webp" alt="Kurve over oplevelsens intensitet gennem FanModus-flowet" loading="lazy" />
+            <figcaption>Intensiteten gennem flowet</figcaption>
+          </figure>
+          <figure class="vv-wide fm-wide">
+            <img src="../Images/fanmodus/fm-abc-skaerme.webp" alt="De tre resultatskærme A, B og C, som vi testede" loading="lazy" />
+            <figcaption>De tre resultatskærme vi testede</figcaption>
+          </figure>
+          <div class="vv-stats fm-four-stats">
+            <article class="vv-card vv-stat"><h3>5/5</h3><p>løste flowet uden hjælp</p></article>
+            <article class="vv-card vv-stat"><h3>1,6 → 4,8</h3><p>oplevelse fra A til C (1–5)</p></article>
+            <article class="vv-card vv-stat"><h3>2,6</h3><p>forstyrrelse ved C, under vores grænse på 3</p></article>
+            <article class="vv-card vv-stat"><h3>4 af 5</h3><p>foretrak C</p></article>
+          </div>
+          <figure class="vv-wide fm-wide fm-limit-chart">
+            <img src="../Images/fanmodus/fm-abc-graf.webp" alt="Graf over oplevelse og forstyrrelse for A, B og C med en rød grænselinje ved 3" loading="lazy" />
+            <figcaption>Oplevelse og forstyrrelse for A, B og C. Rød linje = grænsen på 3.</figcaption>
+          </figure>
+          <p class="fm-note">To af fem ville hellere se B den tiende gang – så vi undersøgte, hvor grænsen går.</p>
+        </div>
+      </section>
+
+      <section class="vv-section reveal" aria-labelledby="fm-solution-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">03 · LØSNINGEN</p>
+            <div class="vv-copy"><h2 id="fm-solution-title">Et flow, der følger kampen</h2></div>
+          </div>
+          <div class="vv-choices">
+            <article class="vv-choice reveal reveal-left">
+              <div><p class="vv-choice-label">Før kampen</p><h3>Sammenhængende start</h3><p>Intro, 'How it works' og præmierne fik samme udtryk, og den vigtigste regel står nu stort.</p></div>
+              <div class="vv-before-after fm-phones">
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-intro-foer.webp" alt="FanModus-intro før redesign" loading="lazy" /><figcaption>Før</figcaption></figure>
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-intro-efter.webp" alt="FanModus-intro efter redesign" loading="lazy" /><figcaption>Efter</figcaption></figure>
+              </div>
+            </article>
+            <article class="vv-choice vv-choice-flip reveal reveal-right">
+              <div><p class="vv-choice-label">Under kampen</p><h3>Ro, så telefonen bliver i lommen</h3><p>Uret er gult i stedet for rødt, og toppen er sort, så timeren er det eneste, der lyser. Sekunderne bliver, så man kan se, at den kører.</p></div>
+              <div class="vv-before-after fm-phones vv-choice-image">
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-timer-gul-top.webp" alt="FanModus-timer før ændringen af topområdet" loading="lazy" /><figcaption>Før</figcaption></figure>
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-timer-sort-top.webp" alt="FanModus-timer med sort top og gult ur" loading="lazy" /><figcaption>Efter</figcaption></figure>
+              </div>
+            </article>
+            <article class="vv-choice reveal reveal-left">
+              <div><p class="vv-choice-label">Efter kampen</p><h3>En slutning, der fejrer</h3><p>Tallet tæller op med stadionbaggrund, røg, konfetti og lyd, der kan slås fra. Bagefter får fanen en matchbillet, der kan deles.</p></div>
+              <figure class="vv-choice-image fm-single-phone"><img src="../Images/fanmodus/fm-resultat-c.webp" alt="Resultatskærm C med stadionfejring, lodder og matchbillet" loading="lazy" /></figure>
+            </article>
+            <article class="vv-choice vv-choice-flip reveal reveal-right">
+              <div><p class="vv-choice-label">Belønning undervejs</p><h3>Beløn adfærden – ikke skærmtiden</h3><p>Kommer fanen tilbage til appen, viser en pop-up, hvor mange lodder de har tjent, siden de sidst kiggede – og 'Back to the match' skubber dem tilbage til kampen. Låseskærmen viser tælleren uden at åbne appen; det er et koncept, fordi det kræver BVB's rigtige app.</p></div>
+              <div class="vv-before-after fm-phones vv-choice-image">
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-welcome-back.webp" alt="Velkomst tilbage-pop-up med antal optjente lodder" loading="lazy" /><figcaption>Velkommen tilbage</figcaption></figure>
+                <figure class="vv-card"><img src="../Images/fanmodus/fm-laaseskaerm.webp" alt="Låseskærm med FanModus-tælleren" loading="lazy" /><figcaption>Låseskærm</figcaption></figure>
+              </div>
+            </article>
+          </div>
+          <section class="fm-design-system" aria-labelledby="fm-design-title">
+            <h3 id="fm-design-title">Designsystem</h3>
+            <div class="vv-before-after">
+              <figure class="vv-card"><img src="../Images/fanmodus/fm-farver.webp" alt="FanModus-designsystemets farver" loading="lazy" /><figcaption>Farver</figcaption></figure>
+              <figure class="vv-card"><img src="../Images/fanmodus/fm-typografi.webp" alt="FanModus-designsystemets typografi" loading="lazy" /><figcaption>Typografi</figcaption></figure>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="vv-section vv-tint reveal" aria-labelledby="fm-boundary-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">04 · HVOR GÅR GRÆNSEN?</p>
+            <div class="vv-copy">
+              <h2 id="fm-boundary-title">C mod C+</h2>
+              <p>Efter feedback byggede vi en endnu vildere version, C+, og testede den mod C på fem nye testpersoner med skiftende rækkefølge.</p>
+            </div>
+          </div>
+          <div class="vv-before-after fm-phones">
+            <figure class="vv-card"><img src="../Images/fanmodus/fm-resultat-c.webp" alt="Resultatskærm C" loading="lazy" /><figcaption>C</figcaption></figure>
+            <figure class="vv-card"><img src="../Images/fanmodus/fm-resultat-cplus.webp" alt="Den mere ekstreme resultatskærm C+" loading="lazy" /><figcaption>C+</figcaption></figure>
+          </div>
+          <div class="vv-stats">
+            <article class="vv-card vv-stat"><h3><span class="vv-before">4,6</span><span class="vv-arrow" aria-hidden="true">→</span><span class="vv-after">3,8</span></h3><p>oplevelse, C mod C+</p></article>
+            <article class="vv-card vv-stat"><h3><span class="vv-before">2,2</span><span class="vv-arrow" aria-hidden="true">→</span><span class="vv-after fm-over-limit">4,0</span></h3><p>forstyrrelse – C+ over grænsen</p></article>
+            <article class="vv-card vv-stat"><h3>4 af 5</h3><p>foretrak C, også den 10. gang</p></article>
+          </div>
+          <div class="fm-quotes">
+            <blockquote class="vv-card">“Kunne ikke se tallet for alt det, der fløj rundt.”</blockquote>
+            <blockquote class="vv-card">“Den nye er for meget, når man bare vil se tallet.”</blockquote>
+          </div>
+          <p class="fm-conclusion">C+ gik over grænsen. Nu ved vi, hvor den går – og derfor beholdt vi C.</p>
+        </div>
+      </section>
+
+      <section class="vv-section reveal" aria-labelledby="fm-code-title">
+        <div class="case-vuuh-container">
+          <div class="vv-section-head">
+            <p class="vv-number">05 · KODE OG DATA</p>
+            <div class="vv-copy">
+              <h2 id="fm-code-title">Bygget i Next.js med Supabase</h2>
+              <p>Prototypen er bygget i Next.js og deployet på Vercel. Kampene hentes fra en tabel i Supabase, så modstander, tid og score kommer ét sted fra. Row Level Security sørger for, at alle kan læse kampene, men ingen kan ændre dem. Vi byggede også en rigtig lodtrækning i databasen, vægtet efter antal lodder – på den offentlige version er den slået fra, så man altid kan se vinderskærmen.</p>
+            </div>
+          </div>
+          <figure class="vv-wide fm-wide">
+            <img src="../Images/fanmodus/fm-supabase-matches.webp" alt="Supabase-tabellen med FanModus-kampe" loading="lazy" />
+            <figcaption>Tabellen med kampe i Supabase.</figcaption>
+          </figure>
+          <div class="vv-stats">
+            <article class="vv-card vv-stat"><h3>−43,9 %</h3><p>billeder efter WebP</p></article>
+            <article class="vv-card vv-stat"><h3>−58,8 %</h3><p>skrifttyper efter WOFF2</p></article>
+            <article class="vv-card vv-stat"><h3>74 → 75</h3><p>Lighthouse performance (median af tre målinger, mobil)</p></article>
+          </div>
+          <div class="vv-before-after fm-lighthouse">
+            <figure class="vv-card"><img src="../Images/fanmodus/fm-lighthouse-foer.webp" alt="Lighthouse-måling før optimering" loading="lazy" /><figcaption>Før</figcaption></figure>
+            <figure class="vv-card"><img src="../Images/fanmodus/fm-lighthouse-efter.webp" alt="Bedste Lighthouse-måling efter optimering" loading="lazy" /><figcaption>Bedste måling efter</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="vv-section vv-tint reveal" aria-labelledby="fm-reflection-title fm-business-title">
+        <div class="case-vuuh-container vv-two-up">
+          <article class="vv-card vv-reflection" aria-labelledby="fm-reflection-title">
+            <p class="vv-number">06 · REFLEKSION</p>
+            <h2 id="fm-reflection-title">Hvad vi ville gøre anderledes</h2>
+            <p>Vi ville teste på et rigtigt stadion og lade rækkefølgen skifte fra første test. I prototypen sender appen selv antallet af lodder; i en rigtig version skal serveren regne de telefonfri minutter ud. Næste skridt er et leaderboard – men først efter slutfløjt, så det ikke frister nogen til at tjekke telefonen under kampen.</p>
+          </article>
+          <article class="vv-card vv-reflection" aria-labelledby="fm-business-title">
+            <p class="vv-number">07 · FORRETNINGSPOTENTIALE</p>
+            <h2 id="fm-business-title">Mere stemning på tribunen</h2>
+            <p>Når fans er mere til stede, bliver stemningen bedre – og det er det, BVB vil med FanModus. En slutning, fans har lyst til at dele, gør samtidig funktionen synlig for flere.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-vuuh-container vv-cta-section reveal" aria-labelledby="fm-cta-title">
+        <div class="vv-cta">
+          <div><p class="vv-eyebrow">FanModus · Prøv det selv</p><h2 id="fm-cta-title">Kør en hel kamp på to minutter</h2></div>
+          <div class="vv-actions">
+            <a class="vv-button vv-button-primary" href="https://fan-mode-eight.vercel.app/" target="_blank" rel="noopener">Prøv prototypen <span aria-hidden="true">↗</span></a>
+            <a class="vv-button vv-button-secondary" href="https://github.com/BenjaminHogedal/Fan-mode" target="_blank" rel="noopener">GitHub-repo <span aria-hidden="true">↗</span></a>
+            <a class="vv-button vv-button-secondary" href="https://www.figma.com/design/OhrxqSyK9D1DtvUuulESvV/Dortmund-fanmodus---Eksamen-3.-Sem?node-id=11-11&amp;t=QosA6qUi0ORhp7Wr-1" target="_blank" rel="noopener">Figma <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-vuuh-container vv-sources" aria-labelledby="fm-sources-title">
+        <h2 id="fm-sources-title">Kilder</h2>
+        <ul>
+          <li>BVB FanModus (bvb.de) – udgangspunkt og originale skærmbilleder</li>
+          <li>Kick-off: Dynamic User Interface, Multimediedesign, EAAA</li>
+        </ul>
+        <h3>Eget bidrag</h3>
+        <p>Et gruppeprojekt med Benjamin Knudsen. Vi har lavet evaluering, test, design og kode sammen.</p>
+        <h3>AI-deklaration</h3>
+        <p>Vi brugte Codex i VS Code med Figma MCP til kodearbejdet og AI som sparringspartner til tekst og struktur. Designvalg, test og prioritering er vores eget arbejde.</p>
+      </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-inner">
+        <div class="contact-card">
+          <h4>Benjamin Vive Høgedal</h4>
+          <p class="muted">benjani698@gmail.com<br />+45 23 83 13 22</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/benjamin-h%C3%B8gedal-1390563bb/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><img src="../Images/LinkedIn_logo_initials.png.webp" alt="LinkedIn" width="28" /></a>
+            <a href="mailto:benjani698@gmail.com" aria-label="Gmail" target="_blank" rel="noopener noreferrer"><img src="../Images/GmailLogo.png" alt="Gmail" width="28" /></a>
+            <a href="https://www.instagram.com/benjaminhogedal/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="../Images/InstaLogo.jpeg" alt="Instagram" width="28" /></a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <strong>Navigation</strong>
+          <a href="../index.html">Forside</a>
+          <a href="../projects.html">Projekter</a>
+          <a href="../about.html">Om mig</a>
+          <a href="../index.html#contact">Kontakt</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="../js/main.js?v=20260813"></script>
+  </body>
+</html>

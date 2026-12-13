@@ -1,0 +1,359 @@
+body.case-fanmodus {
+  --ink: #0b0b0b;
+  --brand: #fde100;
+  --purple: #c4a900;
+  --lav: #fde100;
+  --lav2: #f2efe5;
+  --vv-red: #e60000;
+  --vv-green: #356b32;
+  --vv-text: #292820;
+  --border: rgb(11 11 11 / 15%);
+  background: #f2efe5;
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-hero h1,
+body.case-fanmodus .vv-facts p,
+body.case-fanmodus .vv-section h2,
+body.case-fanmodus .vv-choice h3,
+body.case-fanmodus .vv-reflection h2,
+body.case-fanmodus .vv-cta h2,
+body.case-fanmodus .vv-sources h2 {
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-eyebrow,
+body.case-fanmodus .vv-number,
+body.case-fanmodus .vv-choice-label::first-letter {
+  color: #8a7600;
+}
+
+body.case-fanmodus .vv-tint {
+  background: #f2efe5;
+}
+
+body.case-fanmodus .vv-button-primary {
+  background: #fde100;
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-button-secondary {
+  border-color: #0b0b0b;
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-tags li {
+  border: 1px solid rgb(11 11 11 / 14%);
+  background: #fff;
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-cta {
+  background: #0b0b0b;
+  color: #fff;
+}
+
+body.case-fanmodus .vv-cta h2,
+body.case-fanmodus .vv-cta .vv-eyebrow {
+  color: #fde100;
+}
+
+body.case-fanmodus .vv-cta .vv-button-secondary {
+  border-color: #fde100;
+  background: transparent;
+  color: #fde100;
+}
+
+body.case-fanmodus .vv-stat .vv-after {
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .vv-before,
+body.case-fanmodus .vv-after {
+  color: #0b0b0b;
+}
+
+body.case-fanmodus .fm-over-limit {
+  color: #e60000;
+}
+
+body.case-fanmodus .vv-card {
+  border-color: rgb(11 11 11 / 12%);
+}
+
+body.case-fanmodus .fm-hero-note {
+  margin: 13px 0 0;
+  color: #68665f;
+  font-size: 0.78rem;
+}
+
+body.case-fanmodus .fm-hero-visual {
+  display: flex;
+  min-height: 470px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 30px;
+}
+
+body.case-fanmodus .fm-hero-main {
+  width: auto;
+  max-width: 62%;
+  max-height: 500px;
+  border-radius: 22px;
+  box-shadow: 0 24px 55px rgb(11 11 11 / 18%);
+}
+
+body.case-fanmodus .fm-hero-visual .vv-float {
+  right: 3%;
+  bottom: 10px;
+  width: auto;
+  max-width: 38%;
+  max-height: 390px;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 24px 50px rgb(11 11 11 / 26%);
+}
+
+body.case-fanmodus .fm-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.case-fanmodus .fm-step {
+  padding: 22px;
+}
+
+body.case-fanmodus .fm-step > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #fde100;
+  color: #0b0b0b;
+  font-weight: 800;
+}
+
+body.case-fanmodus .fm-step h3,
+body.case-fanmodus .fm-findings h3 {
+  margin: 0 0 7px;
+  color: #0b0b0b;
+  font-size: 1.06rem;
+}
+
+body.case-fanmodus .fm-step p,
+body.case-fanmodus .fm-findings p {
+  margin: 0;
+  color: #45433c;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+body.case-fanmodus .fm-wide {
+  background: #fff;
+}
+
+body.case-fanmodus .fm-wide img {
+  width: 100%;
+  height: auto;
+}
+
+body.case-fanmodus .fm-original img {
+  max-height: 620px;
+  object-fit: contain;
+}
+
+body.case-fanmodus .fm-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+body.case-fanmodus .fm-findings .vv-card {
+  padding: 20px;
+}
+
+body.case-fanmodus .fm-findings p {
+  margin-bottom: 7px;
+  color: #8a7600;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.case-fanmodus .fm-four-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body.case-fanmodus .fm-limit-chart img {
+  max-height: 480px;
+  object-fit: contain;
+}
+
+body.case-fanmodus .fm-note {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border-left: 4px solid #fde100;
+  background: #fff;
+  color: #292820;
+  font-size: 0.93rem;
+}
+
+body.case-fanmodus .fm-phones {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.case-fanmodus .fm-phones figure {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: #fff;
+}
+
+body.case-fanmodus .fm-phones img,
+body.case-fanmodus .fm-single-phone img {
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  border-radius: 22px;
+  object-fit: contain;
+  box-shadow: 0 12px 32px rgb(11 11 11 / 14%);
+}
+
+body.case-fanmodus .fm-phones figcaption {
+  width: 100%;
+  justify-content: center;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+body.case-fanmodus .fm-single-phone {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+body.case-fanmodus .fm-single-phone img {
+  max-height: 650px;
+}
+
+body.case-fanmodus .fm-design-system {
+  margin-top: 38px;
+}
+
+body.case-fanmodus .fm-design-system > h3 {
+  margin: 0 0 16px;
+  color: #0b0b0b;
+  font-size: 1.4rem;
+}
+
+body.case-fanmodus .fm-design-system .vv-before-after {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.case-fanmodus .fm-design-system figure {
+  padding: 14px;
+}
+
+body.case-fanmodus .fm-design-system img,
+body.case-fanmodus .fm-lighthouse img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+body.case-fanmodus .fm-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+body.case-fanmodus .fm-quotes blockquote {
+  margin: 0;
+  padding: 24px;
+  border-left: 4px solid #fde100;
+  color: #0b0b0b;
+  font-size: 1.04rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+body.case-fanmodus .fm-conclusion {
+  margin: 20px 0 0;
+  color: #0b0b0b;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+body.case-fanmodus .fm-lighthouse {
+  margin-top: 24px;
+}
+
+@media (max-width: 859px) {
+  body.case-fanmodus .fm-hero-visual {
+    width: min(100%, 620px);
+    min-height: 420px;
+  }
+
+  body.case-fanmodus .fm-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.case-fanmodus .fm-four-stats,
+  body.case-fanmodus .fm-findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  body.case-fanmodus .fm-hero-visual {
+    min-height: 330px;
+  }
+
+  body.case-fanmodus .fm-hero-main {
+    max-height: 360px;
+    max-width: 64%;
+  }
+
+  body.case-fanmodus .fm-hero-visual .vv-float {
+    right: 0;
+    bottom: 0;
+    max-width: 40%;
+    max-height: 280px;
+  }
+
+  body.case-fanmodus .fm-steps,
+  body.case-fanmodus .fm-four-stats,
+  body.case-fanmodus .fm-findings,
+  body.case-fanmodus .fm-phones,
+  body.case-fanmodus .fm-design-system .vv-before-after,
+  body.case-fanmodus .fm-quotes,
+  body.case-fanmodus .fm-lighthouse {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.case-fanmodus .fm-step,
+  body.case-fanmodus .fm-findings .vv-card {
+    padding: 16px;
+  }
+
+  body.case-fanmodus .fm-phones figure {
+    padding: 10px;
+  }
+
+  body.case-fanmodus .fm-phones img {
+    max-height: 340px;
+  }
+
+  body.case-fanmodus .fm-quotes blockquote {
+    padding: 18px;
+    font-size: 0.9rem;
+  }
+}
