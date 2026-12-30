@@ -56,7 +56,7 @@ function scroll(){
  }
  if(synlig('#v-om')){
   const p=doer,e=p*p*(3-2*p),g=mobil()?5:4;
-  da.style.transform=`translate3d(${-g-e*(100-g)}%,0,0)`;db.style.transform=`translate3d(${g+e*(100-g)}%,0,0)`;
+  da.style.transform=`translate3d(${-g-e*(101-g)}%,0,0)`;db.style.transform=`translate3d(${g+e*(101-g)}%,0,0)`;
   sider.forEach((s,i)=>{const a=klem((p-.55-i*.12)/.3);s.style.opacity=a;s.style.transform=`translateY(${(1-a)*40}px)`});
   elev.dataset.nav=p>.6&&!mobil()?'lys':'moerk';
   if(tid.getBoundingClientRect().top<H*.7)tid.classList.add('set');
