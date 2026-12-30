@@ -113,9 +113,14 @@ if(!ro){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersectin
  const ind=(sel,trin=0)=>$$(sel).forEach((e,i)=>{e.classList.add('ind');if(trin)e.style.setProperty('--vent',(i%2)*trin+'s');io2.observe(e)});
  ind('.vaeg a',.12);ind('.teaser>*',.15);ind('.afsnit>*',.15);ind('.tid h3,.tid time,.tid p')}
 
+/* ---------- de fire former på forsiden: tryk åbner dem på telefon ---------- */
+if(tryk)$$('.fakta li').forEach(li=>li.addEventListener('click',()=>{const a=!li.classList.contains('aaben');$$('.fakta .aaben').forEach(x=>x.classList.remove('aaben'));li.classList.toggle('aaben',a)}));
+
 /* ---------- fotobunken ---------- */
-{let z=5;$$('.bunke img').forEach(im=>{let s=null,X=0,Y=0;
- im.addEventListener('pointerdown',e=>{s=[e.clientX-X,e.clientY-Y];im.style.zIndex=++z;im.setPointerCapture(e.pointerId);im.classList.add('tag')});
+{let z=5;$$('.bunke img').forEach(im=>{let s=null,X=0,Y=0,sx0=0,sy0=0;
+ im.addEventListener('pointerdown',e=>{s=[e.clientX-X,e.clientY-Y];sx0=e.clientX;sy0=e.clientY;im.style.zIndex=++z;im.setPointerCapture(e.pointerId);im.classList.add('tag')});
+ im.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')im.classList.add('frem')});im.addEventListener('pointerleave',()=>im.classList.remove('frem'));
+ im.addEventListener('click',e=>{if(!tryk||Math.hypot(e.clientX-sx0,e.clientY-sy0)>8)return;const f=!im.classList.contains('frem');$$('.bunke .frem').forEach(x=>x.classList.remove('frem'));if(f)setTimeout(()=>im.classList.add('frem'))});
  im.addEventListener('pointermove',e=>{if(!s)return;X=e.clientX-s[0];Y=e.clientY-s[1];im.style.setProperty('--x',X+'px');im.style.setProperty('--y',Y+'px')});
  for(const n of['pointerup','pointercancel'])im.addEventListener(n,()=>{s=null;im.classList.remove('tag')})})}
 
