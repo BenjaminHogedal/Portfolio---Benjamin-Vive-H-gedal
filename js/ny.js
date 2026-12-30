@@ -12,10 +12,10 @@ saet('.stak',P.slice(0,4).map(p=>`<article class="panel" data-nav="${/^#[ed]|f/.
 // boblerne rundt om "Alle projekter": [venstre %, top %, bredde, dybde] og [venstre, top, bredde] på telefon
 const BOBLER=[[5,14,16,.9,4,12,29],[28,11,12,.4,37,9,27],[55,10,12.5,.6,69,13,28],[78,15,16.5,1,17,24.5,25],[82,56,13,.5,59,25.5,24],[62,73,14.5,.9,4,70,29],[25,74,13,.6,38,74,26],[4,57,15,.8,69,69,28]];
 const alt=$('.alt');if(alt)alt.insertAdjacentHTML('beforeend',P.map((p,i)=>{const o=BOBLER[i];return `<a class="boble" data-p="${i}" data-d="${o[3]}" aria-label="${p.n}" ${link(p)} style="--l:${o[0]}%;--t:${o[1]}%;--w:${o[2]};--ml:${o[4]}%;--mt:${o[5]}%;--mw:${o[6]};--n:${i};--pos:${p.pos||50}%"><span><i data-blob><img src="Images/ny/${p.b}.webp" alt=""></i><b>${p.n}</b></span></a>`}).join(''));
-saet('.vaeg',P.map((p,i)=>`<a data-p="${i}" ${link(p)}><div class="form" data-blob><img data-par style="--pos:${p.pos||50}%" src="Images/ny/${p.b}.webp" alt="" loading="lazy"></div><h2>${p.n}</h2><small>${p.m}</small><p>${p.t}</p></a>`).join(''));
+saet('.vaeg',P.map((p,i)=>`<a data-p="${i}" ${link(p)}><span class="stoed" data-blob aria-hidden="true"></span><div class="form" data-blob><img data-par style="--pos:${p.pos||50}%" src="Images/ny/${p.b}.webp" alt="" loading="lazy"></div><h2>${p.n}</h2><small>${p.m}</small><p>${p.t}</p></a>`).join(''));
 const ROLLER=[['2018-2019','Legohousemedarbejder','I Billund. Formidling, kreativitet og brugeroplevelse.'],['2022-2025','Lærervikar','Hos Firkløverskolen Give. Kommunikation, struktur og tilpasningsevne.'],['2026','Assistenttræner','Ved VSK U-17. Samarbejde, lederskab og planlægning.']];
 const tsvg=(q,k,x='')=>`<svg class="${k}" ${x} viewBox="${q.box.join(' ')}" aria-hidden="true"><path d="${q.d}"/></svg>`;
-saet('.tid ol',ROLLER.map((r,i)=>`<li><div class="tegn">${tsvg(TID[i*2],'ring')}${i<2?tsvg(TID[i*2+1],'streg','preserveAspectRatio="none"'):''}</div><time>${r[0]}</time><h3>${r[1]}</h3><p>${r[2]}</p></li>`).join(''));
+saet('.tid ol',ROLLER.map((r,i)=>`<li><div class="tegn">${tsvg(TID[i*2],'ring')}${tsvg(TID[i<2?i*2+1:1],i<2?'streg':'streg kun-mobil','preserveAspectRatio="none"')}</div><time>${r[0]}</time><h3>${r[1]}</h3><p>${r[2]}</p></li>`).join(''));
 $('.logo').innerHTML=`<svg viewBox="50 60 520 440" aria-hidden="true">${BVH.map(l=>`<path fill-rule="evenodd" d="${l.d}"/>`).join('')}</svg>`;
 
 /* ---------- klippede former: polygoner med samme antal punkter kan glide over i hinanden ---------- */
@@ -79,11 +79,20 @@ laeg();
 
 /* ---------- alle projekter: siden skifter farve ved hover ---------- */
 const vp=$('#v-projekter');
+let ramt=-1,over=-1; // ramt = projektet stregen er ved, over = projektet musen er på
 const farve=i=>{aktiv=i;for(const [k,v] of [['--bg','p'],['--ink','i'],['--snor','i']])i<0?vp.style.removeProperty(k):vp.style.setProperty(k,P[i][v]);bed()};
-if(matchMedia('(hover:hover)').matches)$$('[data-p]').forEach(a=>{a.addEventListener('pointerenter',()=>farve(+a.dataset.p));a.addEventListener('pointerleave',()=>farve(-1))});
+if(matchMedia('(hover:hover)').matches)$$('[data-p]').forEach(a=>{a.addEventListener('pointerenter',()=>{over=+a.dataset.p;farve(over)});a.addEventListener('pointerleave',()=>{over=-1;farve(ramt)})});
+// stregen rammer et kort: siden skifter farve, kortet hopper og retter sig ud, og der går en bølge ud fra det
+const kort=$$('.vaeg a');
+function ram(i,stille){if(i===ramt)return;ramt=i;kort.forEach((k,j)=>k.classList.toggle('ramt',j===i));
+ if(over<0)farve(i);if(i<0||stille||ro)return;
+ const k=kort[i];k.classList.add('her');
+ $('.stoed',k).animate([{transform:'scale(.96)',opacity:.55},{transform:'scale(1.2)',opacity:0}],{duration:1100,easing:'cubic-bezier(.15,.7,.3,1)'});
+ $('.form',k).animate([{transform:'scale(1)'},{transform:'scale(.95) rotate(-1deg)',offset:.18},{transform:'scale(1.045) rotate(.6deg)',offset:.5},{transform:'scale(1)'}],{duration:900,easing:'ease-out'});
+ const sp=$('.spids svg',snor);if(sp)sp.animate([{transform:'scale(1)'},{transform:'scale(1.7)',offset:.3},{transform:'scale(1)'}],{duration:700,easing:'ease-out'})}
 
 /* ---------- stregen: snor sig ned bag projekterne med ringen fra tidslinjen i spidsen ---------- */
-const snor=$('.snor');let sti=null,stykker=[],vaad=0,sidst=0,laengder=[],snorH=0;
+const snor=$('.snor');let traef=[],sti=null,stykker=[],vaad=0,sidst=0,laengder=[],snorH=0;
 function lavSnor(){if(!snor||!vp.offsetHeight)return;
  const R=vp.getBoundingClientRect(),W=vp.offsetWidth,H=vp.offsetHeight,m=mobil(),pos=e=>{let x=0,y=0;for(;e&&e!==vp;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return[x,y]};
  const t=$('.alt-t'),[,ty]=pos(t),pk=[[W/2,ty+t.offsetHeight+(m?26:46)]];
@@ -96,13 +105,17 @@ function lavSnor(){if(!snor||!vp.offsetHeight)return;
  sti=$('path',snor);const L=sti.getTotalLength(),n=Math.ceil(L/22),b=m?9:clampB(W);laengder=[];let ud='',q=sti.getPointAtLength(0);laengder.push([q.y,q.x]);
  for(let i=1;i<=n;i++){const p=sti.getPointAtLength(L*i/n);laengder.push([p.y,p.x]);
   ud+=`<line x1="${q.x.toFixed(1)}" y1="${q.y.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke-width="${(b*(1+.16*Math.sin(i*.21)+.1*Math.sin(i*.53))).toFixed(1)}"/>`;q=p}
- $('g',snor).innerHTML=ud;stykker=$$('line',snor);sidst=0;snorH=H;tegnSnor(true)}
+ $('g',snor).innerHTML=ud;stykker=$$('line',snor);sidst=0;snorH=H;
+ // hvor på stregen hvert kort bliver ramt: første punkt inde på billedet
+ traef=$$('.vaeg .form').map(f=>{const[x,y]=pos(f),w=f.offsetWidth,h=f.offsetHeight,k=laengder.findIndex(p=>p[1]>x+w*.06&&p[1]<x+w*.94&&p[0]>y+h*.05&&p[0]<y+h);return k<0?1e9:k});
+ tegnSnor(true)}
 const clampB=W=>klem(W*.011,10,26);
 function tegnSnor(straks){if(!stykker.length)return;
  const top=-vp.getBoundingClientRect().top,maal=Math.max(laengder[0][0]+VH*.05,top+VH*.62)+(top+VH>=snorH?VH*.38:0);
  let a=0,b=laengder.length-1;while(a<b){const k=a+b+1>>1;laengder[k][0]<=maal?a=k:b=k-1}
  if(ro)a=stykker.length;vaad=straks||ro?a:vaad+(a-vaad)*.13;
  const nu=Math.round(vaad);if(nu>sidst)for(let i=sidst;i<nu;i++)stykker[i].style.visibility='visible';else for(let i=nu;i<sidst;i++)stykker[i].style.visibility='hidden';sidst=nu;
+ let hit=-1;traef.forEach((t,k)=>{if(vaad>=t)hit=k});ram(hit,straks);
  const i=Math.min(Math.floor(vaad),laengder.length-1),f=vaad-i,p=laengder[i],q=laengder[Math.min(i+1,laengder.length-1)],s=$('.spids',snor),w=s.offsetWidth/2;
  s.style.transform=`translate3d(${p[1]+(q[1]-p[1])*f-w}px,${p[0]+(q[0]-p[0])*f-w*.83}px,0) rotate(${vaad*5}deg)`;
  if(!straks&&Math.abs(a-vaad)>.3)bed()}

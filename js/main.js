@@ -18,13 +18,17 @@ if (revealItems.length) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        // Meget høje afsnit (fx på iPhone) kan aldrig nå at vise 12 % på én gang.
+        // Dem viser vi, så snart et stykke af dem er inde på skærmen.
+        const tall = entry.boundingClientRect.height * 0.12 > window.innerHeight * 0.5;
+        const enough = entry.intersectionRatio >= 0.12 || (tall && entry.intersectionRect.height > 120);
+        if (entry.isIntersecting && enough) {
           entry.target.classList.add("is-visible");
         }
       });
     },
     {
-      threshold: 0.12,
+      threshold: [0, 0.01, 0.02, 0.03, 0.04, 0.06, 0.08, 0.12],
       rootMargin: "0px 0px -10% 0px",
     },
   );

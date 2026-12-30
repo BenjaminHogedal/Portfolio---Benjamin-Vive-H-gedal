@@ -1,0 +1,104 @@
+/* Projektsiderne på telefon og lille tablet.
+   Alt ligger inde i én media query, så siderne ser ud præcis som før på computer. */
+@media (max-width: 940px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; overflow-x: clip; }
+  img, iframe, video { max-width: 100%; }
+
+  /* indhold glider op i stedet for ind fra siden, så skærmen ikke kan skubbes */
+  .reveal, .reveal-left, .reveal-right { --reveal-x: 0px; --reveal-y: 24px; }
+
+  /* top: logo til venstre, tre links til højre, ligesom på resten af siden */
+  .header-inner { padding: 10px 20px; }
+  .brand-link .brand {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .brand-logo { width: 46px; height: 46px; }
+  .site-nav { display: flex; align-items: center; gap: 18px; font-size: 16px; white-space: nowrap; }
+  .site-nav a { margin: 0; padding: 11px 0; }
+  .site-nav a[href$="index.html"] { display: none; }
+  .site-nav .btn { padding: 9px 14px; }
+
+  .container { padding-left: 20px; padding-right: 20px; }
+
+  /* alt i én kolonne */
+  .project-page,
+  .project-page-editorial,
+  .project-story,
+  .project-story--redradar,
+  .project-logo-mockups,
+  .project-future,
+  .project-product,
+  .project-product--blunt,
+  .project-process--blunt .project-process-content,
+  .project-reflection-inner,
+  .project-reflection--lumina .project-reflection-inner,
+  .project-lumina-grid,
+  .project-mockups-grid,
+  .project-design-grid-visual { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+
+  .project-page-editorial { padding-top: 28px; }
+  .project-story, .project-process, .project-product, .project-logo-mockups,
+  .project-design-grid, .project-future, .project-mockups-some,
+  .project-design-system, .project-reflection, .project-reflection--lumina {
+    padding-top: 44px; padding-bottom: 28px;
+  }
+
+  .project-left-editorial, .project-story-copy, .project-logo-mockups-copy,
+  .project-future-copy, .project-product-copy, .project-process-copy,
+  .project-reflection-copy, .project-reflection--lumina .project-reflection-copy {
+    max-width: 640px; padding: 0; justify-self: start;
+  }
+
+  /* overskrifter der passer til skærmen */
+  .project-left-editorial h2 { font-size: clamp(2.2rem, 11.4vw, 4.4rem); line-height: 0.98; letter-spacing: -0.05em; margin-bottom: 18px; overflow-wrap: anywhere; }
+  .project-story-copy h3, .project-logo-mockups-copy h3, .project-design-grid-copy h3,
+  .project-future-copy h3, .project-process h3, .project-product-copy h3,
+  .project-mockups-some h3, .project-design-system h3, .project-reflection-copy h3 {
+    font-size: clamp(2.2rem, 10.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.045em; margin-bottom: 18px;
+  }
+  .project-product-copy h4 { font-size: clamp(1.5rem, 6.4vw, 2.1rem); margin-bottom: 12px; letter-spacing: -0.03em; }
+  .project-left-editorial .project-intro { font-size: 1.1rem; line-height: 1.6; max-width: 640px; }
+
+  /* billeder i fuld bredde */
+  .project-visual-editorial, .project-visual-editorial > div { display: block; width: 100%; min-height: 0; }
+  .project-visual-editorial > div[style] { padding-left: 0 !important; }
+  .project-feature-visual { max-width: none; border-radius: 20px; }
+  .project-story-visual { padding-top: 0; }
+  .project-story-image { max-width: min(74vw, 340px); }
+  .project-story--redradar .project-story-visual { align-items: stretch; }
+  .project-story--redradar .project-story-image { max-width: none; }
+  .project-logo-mockups--reverse .project-logo-mockups-copy { order: 0; }
+  .project-logo-mockups--reverse .project-logo-mockups-visual { order: 1; }
+  .project-future-visual { padding-top: 0; justify-content: flex-start; }
+  .project-process-image, .project-process--blunt .project-process-image,
+  .project-process-visual-stack, .project-process--blunt .project-process-visual-stack,
+  .project-future-visual img { max-width: none; width: 100%; }
+  .project-process-grid { gap: 24px 14px; margin-top: 20px; }
+  .project-process-item img { height: clamp(150px, 42vw, 300px); }
+  .project-reflection-visual, .project-reflection--lumina .project-reflection-visual { padding-top: 0; justify-content: flex-start; }
+  .project-reflection-visual img, .project-reflection--lumina .project-reflection-visual img { max-width: min(100%, 460px); }
+  .project-mockups-item:last-child { margin-left: 0; }
+  .project-design-system-inner { justify-items: start; text-align: left; }
+  .project-design-grid-copy { text-align: left; }
+  .project-lumina-grid .project-lumina-block:last-child { margin-top: 0; }
+  .project-lumina-block img { width: 100%; height: auto; }
+
+  /* billedkarrusellen: stort billede med pilene lige under */
+  .project-product-carousel, .project-product--blunt .project-product-carousel { width: 100%; max-width: 620px; margin: 0 auto; }
+  .project-product-viewport { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .project-product-frame, .project-product--blunt .project-product-frame { grid-column: 1 / -1; grid-row: 1; max-width: none; }
+  .project-product-frame { aspect-ratio: 4 / 5; }
+  .project-product--blunt .project-product-frame { aspect-ratio: 16 / 9; }
+  .project-product-arrow { width: 52px; height: 52px; font-size: 1.4rem; grid-row: 2; }
+  .project-product-arrow-prev { justify-self: end; }
+  .project-product-arrow-next { justify-self: start; }
+  .project-product-dots { gap: 2px; }
+  .project-product-dot { width: 33px; height: 33px; background-clip: content-box; padding: 12px; }
+  .project-product-dot.is-active { background-clip: content-box; }
+
+  /* bund */
+  .footer-inner { flex-direction: column; gap: 24px; }
+  .footer-nav a, .contact-card .muted { line-height: 1.9; }
+}

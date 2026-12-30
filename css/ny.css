@@ -88,7 +88,7 @@ a:hover .se{padding-right:26px}
 .teaser p{font-size:clamp(18px,1.5vw,30px);max-width:36ch}
 
 /* alle projekter */
-#v-projekter{--bg:var(--lys);--ink:var(--moerk);--snor:var(--brun);background:var(--bg);color:var(--ink);transition:background .5s,color .5s;position:relative;z-index:1}
+#v-projekter{--bg:var(--lys);--ink:var(--moerk);--snor:var(--brun);background:var(--bg);color:var(--ink);transition:background .55s,color .45s;overflow-x:hidden;overflow-x:clip;position:relative;z-index:1}
 .alt{position:relative;height:100vh;height:100svh;min-height:560px;display:grid;place-content:center;text-align:center;padding:0 var(--pad);overflow-x:clip}
 .alt-t{position:relative;z-index:1;margin-top:-4vh;transition:transform 1.1s var(--ud),opacity .9s}
 .alt h1{font-size:clamp(46px,7vw,176px);color:var(--brun);transition:color .5s}
@@ -116,8 +116,12 @@ a:hover .se{padding-right:26px}
 .vaeg a{text-decoration:none;display:block;grid-column:span 7}
 .vaeg a:nth-child(4n+2),.vaeg a:nth-child(4n+3){grid-column:span 5}
 .vaeg a:nth-child(even){margin-top:16vh}
-.form{overflow:hidden;aspect-ratio:1.3;clip-path:var(--b1);transition:clip-path .7s var(--ud)}
-.vaeg a:nth-child(4n+2) .form,.vaeg a:nth-child(4n+3) .form{aspect-ratio:1.2}
+.form{position:relative;overflow:hidden;aspect-ratio:1.3;clip-path:var(--b1);transition:clip-path .7s var(--ud)}
+.vaeg a{position:relative}
+.stoed{position:absolute;left:0;top:0;width:100%;aspect-ratio:1.3;background:var(--ink);clip-path:var(--b1);opacity:0;pointer-events:none}
+.vaeg a.ramt .form{clip-path:var(--b3)}
+.vaeg h2{transition:transform .7s var(--ud);transform-origin:0 100%}.vaeg a.ramt h2{transform:scale(1.07)}
+.vaeg a:nth-child(4n+2) :is(.form,.stoed),.vaeg a:nth-child(4n+3) :is(.form,.stoed){aspect-ratio:1.2}
 .form img{width:100%;height:108%;object-position:var(--pos,50%) 50%;object-fit:cover;will-change:transform}
 @media(hover:hover){.vaeg a:hover .form{clip-path:var(--b3)}}
 .vaeg a:focus-visible .form{clip-path:var(--b3)}
@@ -155,6 +159,7 @@ a:hover .se{padding-right:26px}
 .tegn svg{overflow:visible}.tegn path{fill:var(--brun);fill-rule:evenodd}
 .ring{height:92px;width:auto;flex:none;transform:scale(0) rotate(-160deg);transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
 .streg{flex:1;height:20px;margin-right:16px;clip-path:inset(-20px 100% -20px 0);transition:clip-path .9s .35s var(--ud)}
+.kun-mobil{display:none}
 .set .ring{transform:none}.set .streg{clip-path:inset(-20px 0 -20px 0)}
 .tid li:nth-child(2) *{transition-delay:.55s}.tid li:nth-child(2) .streg{transition-delay:.9s}.tid li:nth-child(3) *{transition-delay:1.2s}
 .tid time{font-weight:700;color:var(--mellem)}.tid h3{font-size:clamp(24px,2.3vw,56px);margin:6px 0;color:var(--brun)}.tid p{margin:0;padding-right:24px}
@@ -194,7 +199,7 @@ a:hover .se{padding-right:26px}
 .fakta{grid-auto-flow:dense}.fakta li.aaben{grid-column:1/-1;aspect-ratio:1.75;padding:9% 13%}.fakta li:not(.aaben) .kort{max-height:4em!important;opacity:1!important}.fakta li:not(.aaben) .mere{max-height:0!important;opacity:0!important}.fakta .mere{font-size:16px}
 .teaser,.afsnit{grid-template-columns:1fr}.teaser figure{width:min(66vw,300px)}.bunke img.frem{transform:translate(var(--x,0),var(--y,0)) rotate(0) scale(1.3)}
 .alt h1{font-size:clamp(40px,12.4vw,62px)}.alt p{margin-top:14px;font-size:16px;line-height:1.5}.alt-t{margin-top:5vh}.boble{left:var(--ml);top:var(--mt);width:calc(var(--mw)*1vw)}.boble b{display:none}
-.vaeg a:nth-child(n){grid-column:1/-1;margin-top:0}.vaeg a:nth-child(n) .form{aspect-ratio:1.1}
+.vaeg a:nth-child(n){grid-column:1/-1;margin-top:0}.vaeg a:nth-child(n) :is(.form,.stoed){aspect-ratio:1.1}.kun-mobil{display:block!important}
 .spejl{inset:0}.spejl::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,18,14,.94) 14%,rgba(24,18,14,.5) 44%,transparent 62%)}
 .side{position:absolute;color:#fff;width:auto;left:0;right:0;padding:0 20px!important}.side h2{color:#fff}.side.v{bottom:190px}.side.h{bottom:40px}
 .tid ol{grid-template-columns:1fr;gap:34px}.tegn{height:80px;margin-bottom:8px}.ring{height:72px}
