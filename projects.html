@@ -4,268 +4,50 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Alle projekter — Benjamin Vive Høgedal</title>
+    <meta name="description" content="Alle projekter af Benjamin Vive Høgedal: UX, branding, web og sociale medier." />
+    <meta name="theme-color" content="#faf7f6" />
     <link rel="icon" type="image/png" href="Images/bvh.png" />
-    <link rel="stylesheet" href="css/styles.css?v=20260813" />
-    <link rel="stylesheet" href="css/rouge-card.css" />
+    <link rel="preload" href="font/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/ny.css?v=20261230" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="brand-link" aria-label="Gå til forsiden">
-          <img src="Images/bvh.png" alt="BVH logo" class="brand-logo" />
-          <h1 class="brand">Benjamin Vive Høgedal</h1>
-        </a>
-        <nav class="site-nav" aria-label="Hovednavigation">
-          <a href="index.html">Forside</a>
-          <a href="projects.html">Projekter</a>
-          <a href="about.html">Om mig</a>
-          <a href="index.html#contact" class="btn">Kontakt</a>
-        </nav>
-      </div>
-    </header>
+<body>
+<canvas id="taeppe" aria-hidden="true"></canvas>
+<script>
+  // Skal siden starte bag det brune BVH-tæppe?
+  try {
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches && !location.hash && (sessionStorage.getItem("bvh-skift")))
+      document.documentElement.classList.add("lukket");
+  } catch (e) {}
+</script>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Til forsiden"></a>
+  <nav aria-label="Hovednavigation"><a href="projects.html" aria-current="page">Projekter</a><a href="about.html">Om mig</a><a href="#contact">Kontakt</a></nav>
+</header>
 
-    <main class="container">
-      <section class="projects projects-page-list">
-        <div class="section-head">
-          <h3>Alle projekter</h3>
-        </div>
-        <p class="projects-page-intro">
-          Udvalgte projekter, der viser, hvordan jeg arbejder med idéer, design
-          og udvikling fra første tanke til færdig løsning.
-        </p>
+<main id="v-projekter" data-nav="lys">
+  <div class="snor" aria-hidden="true"></div>
+  <section class="alt vent">
+    <div class="alt-t"><h1>Alle projekter</h1>
+      <p>Udvalgte projekter, der viser, hvordan jeg arbejder med idéer, design og udvikling fra første tanke til færdig løsning.</p></div>
+  </section>
+  <section class="vaeg" aria-label="Projekter med billeder"></section>
+</main>
 
-        <div class="projects-grid">
-          <article class="project-card">
-            <a class="card-link" href="projects/fanmodus.html">
-              <div class="project-media project-media-single">
-                <img src="Images/fanmodus/fm-kort.webp" alt="Tre FanModus-skærme: timer, resultatskærm og den vildere C+" class="project-preview" loading="lazy" />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">FanModus</h4>
-                  <span class="project-meta">EKSAMEN · DYNAMIC USER INTERFACE</span>
-                </div>
-                <p class="project-excerpt">Redesign af BVB's FanModus, så 90 telefonfri minutter ender i en fejring, fans husker.</p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/mellemrum.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/mellemrum/mellemrum-home.png"
-                  alt="Mellemrums forside med kommende events"
-                  class="project-preview"
-                  loading="lazy"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">Mellemrum.</h4>
-                  <span class="project-meta">CASE 1 · PRODUCT OPTIMIZATION</span>
-                </div>
-                <p class="project-excerpt">
-                  Fra React-prototype til en mere robust kulturplatform med tilmeldinger i Supabase.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/vuuh.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/vuuh/vuuh-kort.webp"
-                  alt="Vuuh-logo og den redesignede Get started-skærm"
-                  class="project-preview vuuh-preview"
-                  style="object-position: center"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">Vuuh for Shopify</h4>
-                  <span class="project-meta">CASE 2 · UX/UI</span>
-                </div>
-                <p class="project-excerpt">
-                  Case 2: Redesign af onboardingen, så nye kunder selv kan
-                  forbinde deres Shopify-butik.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/rouge-again.html">
-              <div class="project-media project-media-single rouge-card-media">
-                <img
-                  src="assets/case3/card-thumb.jpg"
-                  alt="Kampagnebillede for RŌUGE AGAIN med model, RA-monogram og teksten secondhand styles med nyt liv"
-                  class="project-preview rouge-preview"
-                  width="1400"
-                  height="980"
-                  loading="lazy"
-                />
-                <span class="rouge-card-placeholder" aria-hidden="true">Billede mangler<code>card-thumb.jpg</code></span>
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">RŌUGE AGAIN</h4>
-                  <span class="project-meta">CASE 3 · BRANDING/UX</span>
-                </div>
-                <p class="project-excerpt">Case 3: Subbrand og digital brugerrejse for LA RŌUGEs secondhand-salg.</p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/project1.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/lynk1.png"
-                  alt="Lynk preview"
-                  class="project-preview"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">Lynk</h4>
-                  <span class="project-meta">WEB APP</span>
-                </div>
-                <p class="project-excerpt">
-                  En social platform, der samler mennesker om spontane
-                  sportsaktiviteter og gør det nemt at finde nogen at være
-                  aktiv med.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/project2.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/blunt1.png"
-                  alt="Blunt preview"
-                  class="project-preview"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">Blunt.</h4>
-                  <span class="project-meta">CUSTOMER EXPERIENCE</span>
-                </div>
-                <p class="project-excerpt">
-                  En digital streetwear-oplevelse skabt med fokus på identitet,
-                  attitude og et stærkt visuelt udtryk.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/project3.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/lumina1.png"
-                  alt="Lumina preview"
-                  class="project-preview lumina-preview"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">Lumina</h4>
-                  <span class="project-meta">LANDINGPAGE</span>
-                </div>
-                <p class="project-excerpt">
-                  En landingpage for en bærbar højttaler målrettet unge, sociale
-                  mennesker, der bruger musik som samlingspunkt.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-          <article class="project-card">
-            <a class="card-link" href="projects/project4.html">
-              <div class="project-media project-media-single">
-                <img
-                  src="Images/red1.png"
-                  alt="RedRadarReport preview"
-                  class="project-preview"
-                />
-              </div>
-              <div class="project-copy">
-                <div class="project-headline">
-                  <h4 class="project-title-featured">RedRadarReport</h4>
-                  <span class="project-meta">Frivillig SoMe</span>
-                </div>
-                <p class="project-excerpt">
-                  En dansk platform, der samler Liverpool-nyheder ét sted og
-                  formidler dem med en skarp, konsekvent visuel identitet.
-                </p>
-                <span class="project-link">Se projekt →</span>
-              </div>
-            </a>
-          </article>
-
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="contact-card">
-          <h4>Benjamin Vive Høgedal</h4>
-          <p class="muted">benjani698@gmail.com<br />+45 23 83 13 22</p>
-          <div class="socials">
-            <a
-              href="https://www.linkedin.com/in/benjamin-h%C3%B8gedal-1390563bb/"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img
-                src="Images/LinkedIn_logo_initials.png.webp"
-                alt="LinkedIn"
-                width="28"
-            /></a>
-            <a
-              href="mailto:benjani698@gmail.com"
-              aria-label="Gmail"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img src="Images/GmailLogo.png" alt="Gmail" width="28"
-            /></a>
-            <a
-              href="https://www.instagram.com/benjaminhogedal/"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img src="Images/InstaLogo.jpeg" alt="Instagram" width="28"
-            /></a>
-          </div>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <strong>Navigation</strong>
-          <a href="index.html">Forside</a>
-          <a href="projects.html">Projekter</a>
-          <a href="about.html">Om mig</a>
-          <a href="index.html#contact">Kontakt</a>
-        </nav>
-      </div>
-    </footer>
-    <script>
-      document.querySelectorAll(".rouge-card-media img").forEach((image) => {
-        const markLoaded = () => image.closest(".rouge-card-media").classList.add("is-loaded");
-        if (image.complete && image.naturalWidth > 0) markLoaded();
-        else image.addEventListener("load", markLoaded, { once: true });
-      });
-    </script>
-  </body>
+<footer class="kontakt" id="contact" data-nav="moerk">
+  <canvas aria-hidden="true"></canvas>
+  <div class="kontakt-t">
+    <div><h2>Skriv eller ring</h2>
+      <p><a href="mailto:benjani698@gmail.com">benjani698@gmail.com</a> <a href="tel:+4523831322">+45 23 83 13 22</a></p></div>
+    <div class="sociale">
+      <a href="https://www.instagram.com/benjaminhogedal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+      <a href="https://www.linkedin.com/in/benjamin-h%C3%B8gedal-1390563bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=100003477208563" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script src="js/former.js?v=20261230"></script>
+<script src="js/projekter.js?v=20261230"></script>
+<script src="js/matter.min.js"></script>
+<script src="js/ny.js?v=20261230"></script>
+</body>
 </html>
