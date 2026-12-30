@@ -78,7 +78,7 @@ a:hover .se{padding-right:26px}
 .alle{background:var(--brun);color:#fff;text-align:center;padding:clamp(48px,8vh,96px) var(--pad);position:relative;z-index:2}
 .alle a{font:800 clamp(28px,3.4vw,84px)/1 Gabarito;letter-spacing:-.03em;text-decoration:none;display:inline-block}
 .alle a span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.9,.5,1);transition-delay:calc(var(--n)*18ms)}
-@media(hover:hover){.alle a:hover span{transform:translateY(-.12em) rotate(calc((var(--n) - 9)*.9deg))}}
+@media(hover:hover){.alle a:hover span{transform:translateY(-.12em) rotate(calc((var(--n) - 7)*.9deg))}}
 
 /* om mig på forsiden */
 .teaser{background:var(--sand);padding:clamp(60px,10vh,120px) var(--pad);display:grid;grid-template-columns:minmax(0,25vw) minmax(0,34vw);justify-content:center;gap:clamp(30px,6vw,130px);align-items:center;position:relative;z-index:2}
